@@ -1,4 +1,3 @@
-import matter from "gray-matter";
 import type { ComponentType } from "react";
 
 export type NoteMeta = {
@@ -10,13 +9,12 @@ export type NoteMeta = {
   heroImage?: string;
 };
 
-const rawModules = import.meta.glob<unknown>("../content/notes/*.{md,mdx}", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
+type NoteModule = {
+  default: ComponentType<any>;
+  frontmatter?: Record<string, unknown>;
+};
 
-const componentModules = import.meta.glob<{ default: ComponentType<any> }>(
+const noteModules = import.meta.glob<NoteModule>(
   "../content/notes/*.{md,mdx}",
   { eager: true },
 );
@@ -26,47 +24,8 @@ function slugFromPath(path: string): string {
   return file.replace(/\.(md|mdx)$/, "");
 }
 
-function asString(value: unknown): string {
-  if (typeof value === "string") return value;
-  if (
-    value &&
-    typeof value === "object" &&
-    "default" in value &&
-    typeof (value as { default: unknown }).default === "string"
-  ) {
-    return (value as { default: string }).default;
-  }
-  return String(value ?? "");
-}
-
-function parseFrontmatter(raw: string): Record<string, unknown> {
-  try {
-    const { data } = matter(raw);
-    if (data && typeof data === "object") return data as Record<string, unknown>;
-  } catch {
-    // fall through to tiny parser
-  }
-  const match = raw.match(/^---\s*\n([\s\S]*?)\n---/);
-  const data: Record<string, unknown> = {};
-  if (!match) return data;
-  for (const line of match[1].split("\n")) {
-    const idx = line.indexOf(":");
-    if (idx === -1) continue;
-    const key = line.slice(0, idx).trim();
-    let val = line.slice(idx + 1).trim();
-    if (
-      (val.startsWith('"') && val.endsWith('"')) ||
-      (val.startsWith("'") && val.endsWith("'"))
-    ) {
-      val = val.slice(1, -1);
-    }
-    if (key) data[key] = val;
-  }
-  return data;
-}
-
 function pathForSlug(slug: string): string | undefined {
-  return Object.keys(rawModules).find((p) => slugFromPath(p) === slug);
+  return Object.keys(noteModules).find((p) => slugFromPath(p) === slug);
 }
 
 function parseDate(value: unknown): Date | undefined {
@@ -78,10 +37,9 @@ function parseDate(value: unknown): Date | undefined {
 
 export function getAllNotes(): NoteMeta[] {
   const notes: NoteMeta[] = [];
-  for (const [path, rawValue] of Object.entries(rawModules)) {
+  for (const [path, mod] of Object.entries(noteModules)) {
     const slug = slugFromPath(path);
-    const raw = asString(rawValue);
-    const data = parseFrontmatter(raw);
+    const data = mod.frontmatter ?? {};
     const pubDate = parseDate(data.pubDate);
     // Do not turn missing metadata into the misleading Unix epoch (1970).
     if (!pubDate) continue;
@@ -109,12 +67,5 @@ export function getNoteSlugs(): string[] {
 
 export function getNoteComponent(slug: string): ComponentType<any> | undefined {
   const path = pathForSlug(slug);
-  if (!path) return undefined;
-  const direct = componentModules[path]?.default;
-  if (direct) return direct;
-  // Fallback: match by slug in case glob keys differ between raw/component
-  for (const [p, mod] of Object.entries(componentModules)) {
-    if (slugFromPath(p) === slug) return mod?.default;
-  }
-  return undefined;
+  return path ? noteModules[path]?.default : undefined;
 }

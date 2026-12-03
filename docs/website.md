@@ -21,7 +21,7 @@ The site is a **React 19 application built with TanStack Start** and deployed as
 | Routing | TanStack Router, file-based routes |
 | Build | Vite 8 |
 | Styling | Tailwind CSS v4 plus per-page CSS files |
-| Content | Markdown/MDX compiled by `@mdx-js/rollup`, frontmatter via `gray-matter` |
+| Content | Markdown/MDX compiled by `@mdx-js/rollup`, frontmatter via `remark-mdx-frontmatter` |
 | View counts | Cloudflare D1 (`page_views`, `page_viewers`) |
 | Hosting | Cloudflare Workers (`domain-page`) |
 | Resume PDF | Tectonic, built from `resume.tex` |
@@ -45,7 +45,7 @@ Cloudflare Worker "domain-page"
        └─ server rendering for routes without pre-rendered HTML
 ```
 
-`vite.config.ts` enables TanStack Start prerendering for every route except `.pdf` assets. The build emits pre-rendered pages for home, the projects index and project detail pages, the notes index, about, colophon, resume, and 404. Note detail pages are not emitted in the current build; see [Known issues](#known-issues).
+`vite.config.ts` enables TanStack Start prerendering for every route except `.pdf` assets. The build emits pre-rendered pages for home, the projects index and project detail pages, the notes index and note detail pages, about, colophon, resume, and 404.
 
 Wrangler points at the generated `dist/server/wrangler.json` during deploys. Edit the root `wrangler.jsonc`, never the generated file.
 
@@ -60,7 +60,7 @@ Wrangler points at the generated `dist/server/wrangler.json` during deploys. Edi
 | `src/content/notes/` | Markdown/MDX notes. The filename is the URL slug. |
 | `src/data/projects.ts` | Project content and project detail metadata. |
 | `src/data/resume.ts` | Structured data for the web resume. |
-| `src/lib/notes.ts` | Note discovery, frontmatter parsing, and MDX component lookup. |
+| `src/lib/notes.ts` | Note discovery and MDX component/frontmatter lookup. |
 | `src/lib/views.ts` | Client helpers for fetching and formatting view counts. |
 | `src/lib/views-server.ts` | D1 queries, viewer hashing, slug validation, JSON responses. |
 | `src/lib/views.test.mjs` | Unit tests for view formatting. |
@@ -80,7 +80,7 @@ Wrangler points at the generated `dist/server/wrangler.json` during deploys. Edi
 | `/projects` | `src/routes/projects.index.tsx` | Pre-rendered | Projects sorted by year, newest first; expandable build notes. |
 | `/projects/$slug` | `src/routes/projects.$slug.tsx` | Pre-rendered per project | Full write-up, stack, links, and a view counter. |
 | `/notes` | `src/routes/notes.index.tsx` | Pre-rendered | Notes grouped by publication year with view counts. |
-| `/notes/$slug` | `src/routes/notes.$slug.tsx` | Server-rendered on demand | One note, with date, optional update date, hero image, and view counter. |
+| `/notes/$slug` | `src/routes/notes.$slug.tsx` | Pre-rendered per note | One note, with date, optional update date, hero image, and view counter. |
 | `/about` | `src/routes/about.tsx` | Pre-rendered | Rendered through the shared note layout. |
 | `/colophon` | `src/routes/colophon.tsx` | Pre-rendered | How the site is made, in the same reading layout. |
 | `/resume` | `src/routes/resume.tsx` | Pre-rendered | Web resume with download and print actions. |
@@ -246,13 +246,13 @@ npm run dev
 | `npm run dev` | Vite dev server with the Cloudflare Worker environment on port 8080. |
 | `npm run build` | Regenerates the route tree and runs the client/server build plus prerendering. Output goes to `dist/`. |
 | `npm run generate-routes` | Regenerates `src/routeTree.gen.ts`. Run after adding/moving route files. |
-| `npm run check` | TypeScript type check with `tsc --noEmit`. Currently fails; see [Known issues](#known-issues). |
+| `npm run check` | TypeScript type check with `tsc --noEmit`. |
 | `npm test` | Runs `node --test src/lib/views.test.mjs`. |
 | `npm run resume:pdf` | Builds `public/resume.pdf` with Tectonic. |
 | `npm run preview` | Vite's preview server. |
 | `npm run deploy` | Builds, then deploys with Wrangler. Requires Cloudflare credentials locally. |
 
-A successful build is **not** a type check. Run `npm run check` separately if you need type safety; the known `gray-matter` error currently prevents a clean run.
+A successful build is **not** a type check. Run `npm run check` separately if you need type safety.
 
 `npm test` imports TypeScript directly from a `.mjs` test file, so the Node version must support native TypeScript type stripping. It covers view-count formatting only, not the D1 API.
 
@@ -305,11 +305,9 @@ Local deploys need a Wrangler login or `CLOUDFLARE_API_TOKEN` in the environment
 
 The Worker has no `DB` binding. Check `wrangler.jsonc` and make sure local migrations were applied with the `--local` flag during development.
 
-### Notes list is empty or note pages show “Not found”
+### A note does not appear
 
-Known issue, verified against the production build on the date above. The raw-module glob in `src/lib/notes.ts` resolves note files to compiled MDX components, not to their Markdown source text. Frontmatter parsing then finds no `pubDate`, so `getAllNotes()` returns an empty list. The pre-rendered home and `/notes` pages consequently contain no notes, and `/notes/<slug>` renders “Not found” because `getNoteMeta()` cannot find the slug. The sitemap is also missing note URLs for the same reason.
-
-The note content itself is still bundled. The fix is to read the raw note source independently of MDX compilation (for example with a small build-time loader) so `gray-matter` receives the frontmatter text. Verify a fix by building, then checking that `dist/client/notes/index.html` contains a note title and that `/notes/hello-world` renders.
+Check the note's frontmatter. A note without a valid `pubDate` is intentionally omitted from the home page, `/notes`, its detail page, and the sitemap. Filenames must end in `.md` or `.mdx`, and the filename becomes the slug.
 
 ### A view is not incrementing
 
@@ -321,24 +319,6 @@ The note content itself is still bundled. The fix is to read the raw note source
 ### Resume PDF is missing
 
 Run `npm run resume:pdf` before `npm run build` if you need the PDF in a local build. `public/resume.pdf` is git-ignored. CI builds it automatically. Tectonic must be installed and on `PATH`.
-
-### Type check fails on `gray-matter`
-
-`npm run check` currently reports:
-
-```text
-src/lib/notes.ts(1,20): error TS7016: Could not find a declaration file for module 'gray-matter'.
-```
-
-There are no bundled or installed types for `gray-matter`. Adding a local `declare module "gray-matter"` declaration would resolve it.
-
-## Known issues
-
-| Issue | Impact | Status |
-| --- | --- | --- |
-| `?raw` note glob resolves to MDX components | Note lists, note pages, and note sitemap entries are empty until fixed | Open; see above |
-| Missing `gray-matter` type declarations | `npm run check` fails | Open |
-| Notes are not pre-rendered | Relies on Worker rendering for note pages | Related to the note glob issue |
 
 ## Maintaining this document
 
