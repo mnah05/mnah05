@@ -1,5 +1,7 @@
 # Astro → React + TypeScript Migration Plan
 
+> **Historical document.** This plan describes the completed migration from Astro and is not a description of the current site. For current architecture, content, commands, and deployment, see [website.md](./website.md).
+
 > Target: `Vite + React 18+ + TypeScript (strict) + React Router + MDX`, static pre-rendered output to `dist/`, deployed via existing Cloudflare Worker (`src/worker.ts` + D1).
 > Source inventory date: 2026-10-09. Site: `https://mnah.dev`.
 
