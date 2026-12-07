@@ -1,5 +1,5 @@
 .home-page { max-width: var(--layout-width); }
-.home-hero { position: relative; min-height: 27rem; padding: 2.75rem 0 3.5rem; }
+.home-hero { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 2rem; padding: 2rem 0 3.5rem; }
 .home-kicker { margin: 0 0 .8rem; color: var(--muted); font: 700 .67rem/1.5 var(--mono); letter-spacing: .075em; text-transform: uppercase; }
 .home-kicker span { color: var(--accent); }
 .home-kicker .home-kicker-index { display: inline-block; margin-right: .55rem; color: var(--accent-strong); }
@@ -8,9 +8,8 @@
 .home-contact-links { display: flex; flex-wrap: wrap; gap: .45rem 1.3rem; margin-top: 1.5rem; font-size: .82rem; }
 .home-contact-links a, .home-section-heading > a { text-decoration: none; }
 .home-contact-links a span { color: var(--accent); }
-.home-portrait { position: relative; isolation: isolate; margin: 0; }
-.home-portrait::before { position: absolute; z-index: -1; content: ""; inset: -.6rem .6rem .6rem -.6rem; border: 1px solid #efd8c3; border-radius: .25rem; }
-.home-portrait img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: .25rem; background: var(--hover); }
+.home-portrait { width: 13rem; justify-self: end; align-self: start; margin: 0; padding: .35rem; border: 1px solid #efd8c3; border-radius: .35rem; }
+.home-portrait img { display: block; width: 100%; height: auto; border-radius: .15rem; background: var(--hover); }
 .home-portrait figcaption { display: flex; align-items: center; gap: .4rem; margin-top: .75rem; color: var(--muted); font: .65rem var(--mono); }
 .portrait-caption-mark { color: var(--accent-strong); font: 600 .8rem var(--sans); }
 .home-portrait figcaption > span:not(.portrait-caption-mark) { color: var(--accent); }
@@ -33,7 +32,11 @@
 .home-note-arrow { color: var(--accent); text-align: right; }
 .home-reading-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin-top: .85rem; padding: .7rem .65rem; color: var(--muted); font-size: .75rem; }
 @media (max-width: 639px) {
-  .home-hero { padding: 2.1rem 0 2.5rem; }
+  .home-hero { gap: 2rem; padding: 2rem 0 2.5rem; }
   .home-hero h1 { font-size: clamp(4.2rem, 17vw, 6rem); }
   .home-portrait { width: min(100%, 15rem); justify-self: center; }
+}
+
+@media (min-width: 640px) {
+  .home-hero { grid-template-columns: minmax(0, 1fr) 13rem; gap: 4rem; padding-top: 2.75rem; }
 }

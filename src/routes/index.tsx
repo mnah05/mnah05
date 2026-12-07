@@ -33,7 +33,7 @@ function Home() {
 
   return (
     <main className="home-page">
-      <section className="home-hero grid grid-cols-1 items-center gap-10 sm:grid-cols-[1fr_13rem] sm:gap-16" aria-labelledby="intro-heading">
+      <section className="home-hero" aria-labelledby="intro-heading">
         <div>
           <p className="home-kicker"><span className="home-kicker-index">01</span> Software engineer <span>·</span> Systems builder</p>
           <h1 id="intro-heading">Nauman<br />Hasan</h1>
