@@ -1,5 +1,5 @@
-.home-page { max-width: 62rem; }
-.home-hero { position: relative; min-height: 29rem; padding: 4rem 0 4.4rem; }
+.home-page { max-width: var(--layout-width); }
+.home-hero { position: relative; min-height: 27rem; padding: 2.75rem 0 3.5rem; }
 .home-kicker { margin: 0 0 .8rem; color: var(--muted); font: 700 .67rem/1.5 var(--mono); letter-spacing: .075em; text-transform: uppercase; }
 .home-kicker span { color: var(--accent); }
 .home-kicker .home-kicker-index { display: inline-block; margin-right: .55rem; color: var(--accent-strong); }
@@ -33,7 +33,7 @@
 .home-note-arrow { color: var(--accent); text-align: right; }
 .home-reading-line { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1rem; margin-top: .85rem; padding: .7rem .65rem; color: var(--muted); font-size: .75rem; }
 @media (max-width: 639px) {
-  .home-hero { padding: 2.5rem 0 3rem; }
+  .home-hero { padding: 2.1rem 0 2.5rem; }
   .home-hero h1 { font-size: clamp(4.2rem, 17vw, 6rem); }
-  .home-portrait { max-width: 12rem; }
+  .home-portrait { width: min(100%, 15rem); justify-self: center; }
 }

@@ -1,10 +1,10 @@
 .notes-index-page {
-  max-width: 58rem;
+  max-width: var(--layout-width);
 }
 
 .notes-header {
   margin-bottom: 2rem;
-  padding: 2.5rem 0 1.4rem;
+  padding: 1.25rem 0 1.4rem;
   border-bottom: 1px solid var(--hairline-strong);
 }
 

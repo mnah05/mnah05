@@ -32,7 +32,7 @@ function Home() {
   const recentNotes = getAllNotes().slice(0, 3);
 
   return (
-    <main className="home-page mx-auto w-full max-w-5xl px-6 pb-20 pt-8 sm:pt-12">
+    <main className="home-page">
       <section className="home-hero grid grid-cols-1 items-center gap-10 sm:grid-cols-[1fr_13rem] sm:gap-16" aria-labelledby="intro-heading">
         <div>
           <p className="home-kicker"><span className="home-kicker-index">01</span> Software engineer <span>·</span> Systems builder</p>
