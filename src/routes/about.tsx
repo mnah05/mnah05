@@ -70,7 +70,7 @@ function About() {
         </a>
         . My{" "}
         <a
-          href="https://workwithnauman.raindrop.page/reads-72899412"
+          href="https://notagujjuu.raindrop.page/reads-72899412"
           target="_blank"
           rel="noopener noreferrer"
         >

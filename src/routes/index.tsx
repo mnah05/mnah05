@@ -84,7 +84,7 @@ function Home() {
         </div>
         <div className="home-reading-line">
           <span>I keep a collection of useful references, papers, and docs.</span>
-          <a href="https://workwithnauman.raindrop.page/reads-72899412" target="_blank" rel="noopener noreferrer">Browse my reading list ↗</a>
+          <a href="https://notagujjuu.raindrop.page/reads-72899412" target="_blank" rel="noopener noreferrer">Browse my reading list ↗</a>
         </div>
       </section>
 
