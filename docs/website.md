@@ -267,15 +267,11 @@ A successful build is **not** a type check. Run `npm run check` separately if yo
 
 ### Automatic deployment
 
-Pushing to `main` triggers [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml), which:
+Pull requests targeting `main` and pushes to `main` run the integration job in [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml). A push to `main` deploys only after that job succeeds. The workflow:
 
-1. Checks out the repository and installs Node 22 with npm caching.
-2. Installs Tectonic and caches its build artifacts.
-3. Runs `npm ci`.
-4. Builds the resume PDF with `npm run resume:pdf`.
-5. Builds the site with `npm run build`.
-6. Applies D1 migrations to the remote database on a best-effort basis. A failure here is logged but does not block the deploy, so the view counter cannot take the site down.
-7. Deploys with `cloudflare/wrangler-action`.
+1. Installs Node 22 and dependencies, then runs `npm run check`, `npm test`, and `npm run build` as the integration gate.
+2. For pushes to `main` only, installs Tectonic, builds the resume PDF, and applies D1 migrations to the remote database on a best-effort basis. A migration failure is logged but does not block the site deploy.
+3. Runs `npm run deploy` to rebuild and deploy the Worker with Wrangler.
 
 Required repository secrets:
 
