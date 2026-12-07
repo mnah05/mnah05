@@ -1,8 +1,8 @@
 .site-header {
   width: 100%;
-  max-width: 80rem;
+  max-width: 76rem;
   margin: 0 auto;
-  padding: 1.5rem 2rem 0;
+  padding: 1.4rem 2rem 0;
 }
 
 .site-header nav,
@@ -14,34 +14,50 @@
 
 .site-header nav {
   justify-content: space-between;
-  min-height: 2.75rem;
+  min-height: 3.2rem;
+  padding-bottom: .9rem;
+  border-bottom: 1px solid var(--border);
 }
 
 .brand {
-  font-size: .95rem;
-  font-weight: 750;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 650;
+  letter-spacing: -.035em;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 1.85rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #e9b184;
+  border-radius: 50%;
+  color: var(--accent-strong);
+  font: 600 .8rem/1 var(--sans);
 }
 
 .nav-links {
-  font-size: 0.875rem;
-  gap: 1.35rem;
+  font-size: .82rem;
+  gap: 1.5rem;
 }
 
-.nav-links a { transition: color .18s ease; }
+.nav-links a { transition: color .18s ease; text-decoration: none; }
 
 .site-header a {
   text-decoration: none;
 }
 
 .site-header a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  text-decoration: none;
 }
 
 @media (max-width: 560px) {
   .site-header { padding: 1rem 1.25rem 0; }
   .site-header nav { align-items: flex-start; }
-  .nav-links { justify-content: flex-end; flex-wrap: wrap; gap: .35rem .9rem; font-size: .8rem; }
+  .nav-links { justify-content: flex-end; flex-wrap: wrap; gap: .35rem .85rem; font-size: .78rem; }
 }

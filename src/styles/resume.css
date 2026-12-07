@@ -76,12 +76,10 @@
 }
 
 .resume-contact a {
-  color: var(--accent);
   text-decoration: none;
 }
 
 .resume-contact a:hover {
-  color: var(--accent-strong);
   text-decoration: underline;
 }
 
@@ -175,12 +173,10 @@
   margin-left: 0.25rem;
   font-size: 0.9em;
   font-weight: 600;
-  color: var(--accent);
   text-decoration: none;
 }
 
 .resume-project-link:hover {
-  color: var(--accent-strong);
   text-decoration: underline;
 }
 
@@ -273,8 +269,4 @@
     border-color: #ddd !important;
   }
 
-  a {
-    color: #000000 !important;
-    text-decoration: none !important;
-  }
 }

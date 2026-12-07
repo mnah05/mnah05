@@ -2,12 +2,12 @@
 .notes-post-page {
   max-width: var(--measure);
   font-size: 0.9375rem;
+  padding-top: 2.5rem;
 }
 
 .post-article h1 {
-  font-size: 2rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font: 600 clamp(2.5rem, 6vw, 3.7rem)/1 var(--display);
+  letter-spacing: -.045em;
   margin: 0 0 0.5rem 0;
 }
 
@@ -22,14 +22,9 @@
 }
 
 .post-meta-line a {
-  color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--link-underline);
   text-underline-offset: 3px;
-}
-
-.post-meta-line a:hover {
-  color: var(--ink);
 }
 
 .post-content {
@@ -52,14 +47,9 @@
 }
 
 .post-content a {
-  color: var(--ink);
   text-decoration: underline;
   text-decoration-color: var(--link-underline);
   text-underline-offset: 3px;
-}
-
-.post-content a:hover {
-  text-decoration-color: var(--ink);
 }
 
 .post-content ul,
@@ -85,12 +75,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  color: var(--muted);
   text-decoration: none;
-}
-
-.back-link:hover {
-  color: var(--ink);
 }
 
 /* ---- note highlights (mark) ---- */

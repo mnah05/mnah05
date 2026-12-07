@@ -1,36 +1,71 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("/fonts/atkinson-regular.woff") format("woff");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("/fonts/atkinson-bold.woff") format("woff");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-latin-var.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Newsreader";
+  src: url("/fonts/newsreader-italic-latin-var.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 300 800;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --bg: #ffffff;
-  --ink: #111111;
-  --muted: #686868;
-  --hover: #f5f5f5;
-  --border: #dedede;
-  --link: #005fcc;
-  --link-hover: #004499;
+  --ink: #1a1917;
+  --muted: #74716d;
+  --hover: #faf8f4;
+  --border: #e8e3db;
+  --link: #075fc8;
+  --link-hover: #034693;
   --link-underline: currentColor;
-  --measure: 50rem;
-  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --display: var(--sans);
+  --measure: 54rem;
+  --sans: "Atkinson Hyperlegible", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --display: "Newsreader", Georgia, serif;
   --body: var(--sans);
   --hairline: var(--border);
-  --hairline-strong: var(--ink);
+  --hairline-strong: #c9c1b6;
   --surface: var(--bg);
-  --surface-card: #fff;
+  --surface-card: #fffdf9;
   --surface-hover: var(--hover);
   --muted-old: var(--muted);
-  --accent: var(--ink);
-  --accent-strong: var(--ink);
-  --accent-subtle: var(--hover);
-  --accent-glow: transparent;
-  --tag-bg: var(--hover);
+  --accent: #c66b2c;
+  --accent-strong: #a44e1e;
+  --accent-subtle: #fff4e9;
+  --accent-glow: rgb(198 107 44 / 14%);
+  --tag-bg: #fff9f2;
   --tag-border: var(--border);
-  --tag-text: var(--muted);
-  --card-shadow: none;
-  --card-shadow-hover: none;
+  --tag-text: #6b5140;
+  --card-shadow: 0 10px 30px rgb(38 30 19 / 4%);
+  --card-shadow-hover: 0 16px 38px rgb(38 30 19 / 8%);
   --link-visited: var(--link);
+  --radius-sm: .4rem;
+  --radius-md: .6rem;
+  --radius-pill: 999px;
   --bevel-light: transparent;
   --bevel-dark: transparent;
   --bevel-out: none;
@@ -42,11 +77,13 @@ html { min-height: 100%; -webkit-text-size-adjust: 100%; }
 body { min-height: 100vh; margin: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 16px/1.65 var(--body); -webkit-font-smoothing: antialiased; }
 :root a:any-link { color: var(--link); }
 :root a:any-link:hover { color: var(--link-hover); text-decoration-color: currentColor; }
-a:focus-visible, button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-h1,h2,h3,h4 { margin: 0; line-height: 1.2; letter-spacing: -.035em; }
-main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 1.25rem 1.5rem 4rem; flex: 1; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1,h2,h3,h4 { margin: 0; line-height: 1.15; letter-spacing: -.035em; }
+main { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 1.75rem 1.5rem 5rem; flex: 1; }
 p { margin: 0 0 1.2em; }
+.home-kicker { margin: 0 0 .8rem; color: var(--muted); font: 700 .67rem/1.5 var(--mono); letter-spacing: .075em; text-transform: uppercase; }
+.home-kicker > span:first-child { color: var(--accent-strong); }
 img { max-width: 100%; height: auto; }
 code,pre { font-family: var(--mono); }
-pre { overflow-x: auto; padding: 1rem; background: var(--hover); border: 1px solid var(--border); border-radius: 0; }
-::selection { background: #d7e8fa; }
+pre { overflow-x: auto; padding: 1rem; background: var(--hover); border: 1px solid var(--border); border-radius: .65rem; }
+::selection { background: #ffdfb5; }

@@ -3,7 +3,7 @@ import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import { getAllNotes } from "../lib/notes";
 import { scheduleViewCounts } from "../components/ProjectCard";
-import "../styles/home.css";
+import "../styles/notes-index.css";
 
 export const Route = createFileRoute("/notes/")({
   head: () => ({
@@ -37,7 +37,12 @@ function NotesIndex() {
   let lastYear: number | null = null;
 
   return (
-    <main>
+    <main className="notes-index-page">
+      <header className="notes-header">
+        <p className="home-kicker"><span>03</span> / FIELD NOTES</p>
+        <h1>Notes from the workbench.</h1>
+        <p className="notes-subtitle">Short write-ups, experiments, and things I learned while building systems.</p>
+      </header>
       {posts.length === 0 ? (
         <p>Brewing new notes soon.</p>
       ) : (

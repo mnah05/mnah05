@@ -35,7 +35,7 @@ function Home() {
     <main className="home-page mx-auto w-full max-w-5xl px-6 pb-20 pt-8 sm:pt-12">
       <section className="home-hero grid grid-cols-1 items-center gap-10 sm:grid-cols-[1fr_13rem] sm:gap-16" aria-labelledby="intro-heading">
         <div>
-          <p className="home-kicker">Software engineer <span>·</span> Systems builder</p>
+          <p className="home-kicker"><span className="home-kicker-index">01</span> Software engineer <span>·</span> Systems builder</p>
           <h1 id="intro-heading">Nauman<br />Hasan</h1>
           <p className="home-intro-copy">
             Usually Go. I like getting close to the systems underneath: how they behave, where they break, and what it takes to make them reliable.
@@ -49,7 +49,7 @@ function Home() {
         </div>
         <figure className="home-portrait">
           <img src="/images/Screenshot%202026-10-13%20at%2011.58.34%E2%80%AFPM.png" alt="Md Nauman Athar Hasan" />
-          <figcaption>Nauman Hasan <span>·</span> building and learning</figcaption>
+          <figcaption><span className="portrait-caption-mark">力</span> Nauman Hasan <span>·</span> building and learning</figcaption>
         </figure>
       </section>
 

@@ -1,8 +1,8 @@
 footer {
   width: 100%;
-  max-width: var(--measure);
+  max-width: 76rem;
   margin: 0 auto;
-  padding: 1.25rem 1.5rem 2rem;
+  padding: 1.1rem 2rem 1.7rem;
   display: flex;
   font-size: 0.9rem;
   text-align: left;
@@ -60,6 +60,7 @@ footer {
 }
 
 @media (max-width: 640px) {
+  footer { padding: 1rem 1.25rem 1.5rem; }
   .footer-inner {
     align-items: flex-start;
     flex-direction: column;

@@ -22,7 +22,7 @@ function ProjectsIndex() {
   return (
     <main className="projects-page mx-auto w-full max-w-5xl px-6 pb-20 pt-8 sm:pt-12">
       <header className="projects-intro">
-        <p className="home-kicker">PROJECTS</p>
+        <p className="home-kicker"><span>02</span> / PROJECTS</p>
         <h1>Things I made to find out how they work.</h1>
         <p>Backend systems and small experiments. Open a project for the build notes and tradeoffs.</p>
         <Link to="/">← back to the beginning</Link>
