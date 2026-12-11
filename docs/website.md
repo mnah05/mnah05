@@ -148,7 +148,7 @@ Projects are data, not Markdown. Edit `PROJECTS` in [`src/data/projects.ts`](../
 | `liveUrl` | Optional external link. |
 | `github` | Optional `{ url, note }` with source and a status note. |
 
-The home page features the slugs listed in `featuredSlugs` in [`src/routes/index.tsx`](../src/routes/index.tsx): currently `fishstick`, `nexus`, and `go-analytics`. The projects index includes every entry in `PROJECTS` and sorts by `year` descending. Project pages use `projects/<slug>` as their view-count key.
+The home page features the slugs listed in `featuredSlugs` in [`src/routes/index.tsx`](../src/routes/index.tsx): currently `fishstick`, `nexus`, and `envitoo`. The projects index includes every entry in `PROJECTS` and sorts by `year` descending. Project pages use `projects/<slug>` as their view-count key.
 
 ### Resume
 

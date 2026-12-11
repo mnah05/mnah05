@@ -79,31 +79,6 @@ export const PROJECTS: Project[] = [
     },
   },
   {
-    slug: "go-analytics",
-    name: "go-analytics",
-    tagline:
-      "A fast URL shortener with click tracking that runs in the background.",
-    short: "A fast URL shortener that also records useful click statistics.",
-    summary: [
-      "go-analytics redirects visitors quickly and records each click in the background. This keeps the main redirect path fast.",
-      "Its dashboards use prepared summaries instead of scanning every click, so reports remain responsive as the project grows.",
-    ],
-    highlights: [
-      "Sustained throughput of 4,500 req/s with 0.8ms p50 redirect latency, validated via k6 benchmarks on a production-grade setup",
-      "Async event pipeline over Redis Streams and Asynq that batch-writes click events into PostgreSQL, decoupling hot paths from analytics writes",
-      "Pre-computed analytics rollups in PostgreSQL JSONB collapsing millions of raw rows into ~30 rows per dashboard query",
-      "Redis caching layer with 30-day TTL for slug lookups",
-    ],
-    stack: ["Go", "PostgreSQL", "Redis", "Asynq", "Chi"],
-    year: 2026,
-    status: {
-      tone: "down",
-      label: "Not deployed",
-      note: "There is no hosted instance running right now. The codebase is public on GitHub — check it out below.",
-    },
-    github: { url: "https://github.com/mnah05/go-analytics" },
-  },
-  {
     slug: "tripnest",
     name: "tripnest",
     tagline:

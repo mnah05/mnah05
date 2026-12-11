@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
   component: Home,
 });
 
-const featuredSlugs = ["fishstick", "nexus", "go-analytics"];
+const featuredSlugs = ["fishstick", "nexus", "envitoo"];
 const featuredProjects = featuredSlugs
   .map((slug) => PROJECTS.find((project) => project.slug === slug))
   .filter((project) => project !== undefined);

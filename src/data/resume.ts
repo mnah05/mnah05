@@ -59,14 +59,14 @@ export const resume = {
       ],
     },
     {
-      name: "go-analytics",
-      tech: "Go, PostgreSQL, Redis, Asynq, Chi",
-      link: { label: "GitHub", href: "https://github.com/mnah05/go-analytics" },
+      name: "Fishstick",
+      tech: "Go, PostgreSQL, RabbitMQ, Docker Compose",
+      link: { label: "GitHub", href: "https://github.com/mnah05/fishstick" },
       year: "",
       points: [
-        "Built a high-performance URL shortener with real-time click analytics achieving 4,500 req/s sustained throughput and 0.8ms p50 redirect latency, validated via k6 benchmarks on a production-grade setup",
-        "Architected an async event pipeline using Redis Streams and Asynq workers to batch-write click events into PostgreSQL, decoupling hot redirect paths from analytics writes and eliminating database bottlenecks under load",
-        "Implemented pre-computed analytics rollups using PostgreSQL JSONB, collapsing millions of raw event rows into ~30 rows per dashboard query, and designed a Redis caching layer with 30-day TTL for slug lookups",
+        "Built a durable Go job execution system with scheduling, dispatch, and recovery across PostgreSQL, RabbitMQ, and worker processes",
+        "Implemented a transactional outbox and relay to keep job creation and message dispatch consistent across PostgreSQL and RabbitMQ",
+        "Added lease heartbeats, fencing tokens, retries, cooperative cancellation, and dead-letter records to handle worker failures safely",
       ],
     },
     {
