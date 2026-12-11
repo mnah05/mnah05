@@ -3,53 +3,49 @@
 \usepackage[a4paper, margin=0.6in]{geometry}
 \usepackage{enumitem}
 \usepackage{titlesec}
-\usepackage{hyperref}
 \usepackage{xcolor}
 \usepackage{parskip}
-\usepackage[T1]{fontenc}
-\usepackage[scaled=0.92]{helvet}
-\renewcommand{\familydefault}{\sfdefault}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=NoCommon}
+\setmainfont{Arial Unicode MS}
+\usepackage[hidelinks]{hyperref}
 
 \definecolor{accent}{RGB}{168, 68, 31}
-\definecolor{muted}{RGB}{111, 104, 92}
 
 \pagestyle{empty}
 
-% Section headers use small caps so extracted text stays normal-case for ATS keyword matching.
-\titleformat{\section}{\large\bfseries\scshape}{\thesection}{1em}{}[\color{accent}\titlerule]
-\titlespacing*{\section}{0pt}{0.8em}{0.4em}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\color{accent}\titlerule]
+\titlespacing*{\section}{0pt}{0.65em}{0.3em}
 \setlist{itemsep=1pt, topsep=1pt, parsep=0pt}
-
-\newcommand{\resumeheader}[3]{%
-  \begin{center}
-    {\LARGE\bfseries #1}\\[0.3em]
-    #2 \\
-    #3
-  \end{center}
-}
+\urlstyle{same}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=2em
 
 \begin{document}
+\raggedright
 
-\resumeheader
-  {Md Nauman Athar Hasan}
-  {Kolkata, India}
-  {\href{mailto:mdnauman@proton.me}{mdnauman@proton.me} \textbar{} \href{https://link.mnah.dev}{personal site} \textbar{} \href{https://github.com/mnah05}{GitHub} \textbar{} \href{https://www.linkedin.com/in/nauman-hasan-53a66630a/}{LinkedIn} \textbar{} \href{https://leetcode.com/u/notagujju}{LeetCode}}
+{\LARGE\bfseries Md Nauman Athar Hasan}\\
+Kolkata, India \textbar{} \href{mailto:mdnauman@proton.me}{mdnauman@proton.me}\\
+Personal: \url{https://link.mnah.dev} \textbar{} GitHub: \url{https://github.com/mnah05}\\
+LinkedIn: \url{https://www.linkedin.com/in/nauman-hasan-53a66630a/}\\
+LeetCode: \url{https://leetcode.com/u/notagujju}
 
 \section{Education}
 
-\textbf{Dehradun Institute of Technology (DIT)} \hfill 2024 -- 2028\\
+\textbf{Dehradun Institute of Technology (DIT)} (2024 -- 2028)\\
 \textit{B.Tech in Computer Science and Engineering, Dehradun, India}
 
 \textit{Relevant Coursework: Data Structures \& Algorithms, Operating Systems, DBMS}
 
 \vspace{0.2em}
 
-\textbf{St.\ Thomas' Day School} \hfill 2024\\
+\textbf{St.\ Thomas' Day School} (2024)\\
 \textit{Higher Secondary (10+2), Kolkata, India}
 
 \section{Projects}
 
-\textbf{Envitoo}\\
+\textbf{Envitoo} \hfill \url{https://github.com/mnah05/envitoo}\\
 \textit{Go, PostgreSQL, Redis, NATS JetStream, Clerk}
 \begin{itemize}[nosep, leftmargin=1.5em]
   \item Built a production-grade event management platform with a transactional outbox pattern over NATS JetStream, powering reliable async delivery of OTP and ticket-confirmation emails via Resend.
@@ -59,7 +55,7 @@
 
 \vspace{0.35em}
 
-\textbf{Fishstick} \hfill \href{https://github.com/mnah05/fishstick}{GitHub}\\
+\textbf{Fishstick} \hfill \url{https://github.com/mnah05/fishstick}\\
 \textit{Go, PostgreSQL, RabbitMQ, Docker Compose}
 \begin{itemize}[nosep, leftmargin=1.5em]
   \item Built a durable Go job execution system with scheduling, dispatch, and recovery across PostgreSQL, RabbitMQ, and worker processes.
@@ -69,24 +65,12 @@
 
 \vspace{0.35em}
 
-\textbf{Nexus KV} \hfill \href{https://github.com/mnah05/nexus}{GitHub}\\
+\textbf{Nexus KV} \hfill \url{https://github.com/mnah05/nexus}\\
 \textit{Go, Raft Consensus, WAL, Docker}
 \begin{itemize}[nosep, leftmargin=1.5em]
   \item Built a persistent, distributed key-value store in Go implementing the Raft consensus protocol for leader election, replicated writes, and read replicas across a multi-node cluster.
   \item Engineered WAL-backed durability with atomic snapshotting and automatic compaction, exposing operational endpoints (raft status, health/readiness checks, metrics) for cluster observability.
   \item Built an embedded web dashboard for real-time cluster inspection and containerized the stack with Docker Compose, supporting one-command startup of a 3-node local cluster.
 \end{itemize}
-
-\section{Technical Skills}
-
-\textbf{Languages:} Go, JavaScript, SQL
-
-\textbf{Backend:} Go, Hono, Node.js, REST APIs, JWT Authentication, Clerk
-
-\textbf{Databases:} PostgreSQL, MySQL, Redis, SQLC, Supabase, Database Design
-
-\textbf{Cloud \& Infra:} Cloudflare Workers, Cloudflare R2, Wrangler, Docker, Docker Compose, NATS JetStream, Git, Linux, golang-migrate, zerolog, GitHub Actions
-
-\textbf{Concepts:} Async Job Processing, Redis Streams, Write-Behind Caching, Rate Limiting, Idempotency, Graceful Shutdown
 
 \end{document}
