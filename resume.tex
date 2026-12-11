@@ -7,7 +7,9 @@
 \usepackage{parskip}
 \usepackage{fontspec}
 \defaultfontfeatures{Ligatures=NoCommon}
-\setmainfont{Arial Unicode MS}
+\IfFontExistsTF{Arial Unicode MS}
+  {\setmainfont{Arial Unicode MS}}
+  {\setmainfont{Liberation Sans}}
 \usepackage[hidelinks]{hyperref}
 
 \definecolor{accent}{RGB}{168, 68, 31}
