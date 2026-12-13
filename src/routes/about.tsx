@@ -59,14 +59,6 @@ function About() {
           rel="noopener noreferrer"
         >
           Medium
-        </a>{" "}
-        and{" "}
-        <a
-          href="https://substack.com/@naumanhasan"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Substack
         </a>
         . My{" "}
         <a
