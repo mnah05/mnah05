@@ -8,7 +8,7 @@ _Last verified: 4 December 2026 by building and running the site locally and che
 
 ## Overview
 
-mnah.dev is the personal site of Md Nauman Athar Hasan: a home page, project write-ups, notes, a resume, and short about/colophon pages.
+mnah.dev is the personal site of Md Nauman Athar Hasan: a home page, project write-ups, notes, and short about/colophon pages.
 
 The site is a **React 19 application built with TanStack Start** and deployed as a **Cloudflare Worker**, not Cloudflare Pages. Most pages are pre-rendered to HTML during the build, but the Worker still runs at request time for the view-count API, sitemaps, redirects, and any route that is not pre-rendered.
 
@@ -45,7 +45,7 @@ Cloudflare Worker "domain-page"
        └─ server rendering for routes without pre-rendered HTML
 ```
 
-`vite.config.ts` enables TanStack Start prerendering for every route except `.pdf` assets. The build emits pre-rendered pages for home, the projects index and project detail pages, the notes index and note detail pages, about, colophon, resume, and 404.
+`vite.config.ts` enables TanStack Start prerendering for every route except `.pdf` assets. The build emits pre-rendered pages for home, the projects index and project detail pages, the notes index and note detail pages, about, colophon, and 404.
 
 Wrangler points at the generated `dist/server/wrangler.json` during deploys. Edit the root `wrangler.jsonc`, never the generated file.
 
@@ -59,7 +59,6 @@ Wrangler points at the generated `dist/server/wrangler.json` during deploys. Edi
 | `src/components/` | Shared UI: header, footer, note layout, project card, view counter, icon, date. |
 | `src/content/notes/` | Markdown/MDX notes. The filename is the URL slug. |
 | `src/data/projects.ts` | Project content and project detail metadata. |
-| `src/data/resume.ts` | Structured data for the web resume. |
 | `src/lib/notes.ts` | Note discovery and MDX component/frontmatter lookup. |
 | `src/lib/views.ts` | Client helpers for fetching and formatting view counts. |
 | `src/lib/views-server.ts` | D1 queries, viewer hashing, slug validation, JSON responses. |
@@ -67,7 +66,7 @@ Wrangler points at the generated `dist/server/wrangler.json` during deploys. Edi
 | `src/styles/` | Global styles plus one stylesheet per page type. |
 | `public/` | Static assets: favicon, fonts, backgrounds, icons, images, `robots.txt`. |
 | `migrations/` | D1 schema migrations for the view counter. |
-| `scripts/build-resume.sh` | Builds `public/resume.pdf` with Tectonic. |
+| `scripts/build-resume.sh` | Builds `resume.pdf` with Tectonic. |
 | `resume.tex` | Separate LaTeX source for the downloadable resume. |
 | `docs/` | Project documentation. |
 | `.github/workflows/deploy.yml` | Production deployment pipeline. |
@@ -83,7 +82,6 @@ Wrangler points at the generated `dist/server/wrangler.json` during deploys. Edi
 | `/notes/$slug` | `src/routes/notes.$slug.tsx` | Pre-rendered per note | One note, with date, optional update date, hero image, and view counter. |
 | `/about` | `src/routes/about.tsx` | Pre-rendered | Rendered through the shared note layout. |
 | `/colophon` | `src/routes/colophon.tsx` | Pre-rendered | How the site is made, in the same reading layout. |
-| `/resume` | `src/routes/resume.tsx` | Pre-rendered | Web resume with download and print actions. |
 | `/blog` | `src/routes/blog.index.tsx` | Redirect | Redirects to `/notes`. |
 | `/blog/*` | `src/routes/blog.$.tsx` | Redirect | Redirects to the matching `/notes/*` path. |
 | `/api/views` | `src/routes/api.views.ts` | Worker | Batch or single view-count JSON API. |
@@ -150,17 +148,9 @@ Projects are data, not Markdown. Edit `PROJECTS` in [`src/data/projects.ts`](../
 
 The home page features the slugs listed in `featuredSlugs` in [`src/routes/index.tsx`](../src/routes/index.tsx): currently `fishstick`, `nexus`, and `envitoo`. The projects index includes every entry in `PROJECTS` and sorts by `year` descending. Project pages use `projects/<slug>` as their view-count key.
 
-### Resume
+### Personal PDF
 
-The web resume is driven by [`src/data/resume.ts`](../src/data/resume.ts): name, location, email, links, education, projects, and skill groups.
-
-The downloadable PDF is a separate document authored in [`resume.tex`](../resume.tex). It is not generated from `resume.ts`, so keep the two in sync when facts change. Build it with:
-
-```sh
-npm run resume:pdf
-```
-
-This requires [Tectonic](https://tectonic-typesetting.github.io/) and writes the git-ignored `public/resume.pdf`. The download button on `/resume` expects that file. Production deploys build it in CI.
+Run `npm run resume:pdf` to build `resume.tex` locally. The PDF stays outside the site.
 
 ## View counter
 
@@ -214,7 +204,7 @@ Production migrations are applied by CI with `--remote`. Do not reset or recreat
 - Tailwind utilities are used in route markup, with page-specific CSS files imported by the routes that need them.
 - Body text uses the system sans-serif stack defined in `global.css`.
 - Icons come from [Rune Icons](https://www.runeicons.com/icons). Reusable SVGs live in `public/icons/` and are rendered through `src/components/Icon.tsx`; one-off icons may be inline. Decorative icons are hidden from assistive technology.
-- Shared page chrome lives in the root route: `Header` (brand plus Projects, Notes, Resume, About) and `Footer`.
+- Shared page chrome lives in the root route: `Header` (brand plus Projects, Notes, About) and `Footer`.
 
 ## SEO and metadata
 
@@ -248,7 +238,7 @@ npm run dev
 | `npm run generate-routes` | Regenerates `src/routeTree.gen.ts`. Run after adding/moving route files. |
 | `npm run check` | TypeScript type check with `tsc --noEmit`. |
 | `npm test` | Runs `node --test src/lib/views.test.mjs`. |
-| `npm run resume:pdf` | Builds `public/resume.pdf` with Tectonic. |
+| `npm run resume:pdf` | Builds `resume.pdf` with Tectonic. |
 | `npm run preview` | Vite's preview server. |
 | `npm run deploy` | Builds, then deploys with Wrangler. Requires Cloudflare credentials locally. |
 
@@ -270,7 +260,7 @@ A successful build is **not** a type check. Run `npm run check` separately if yo
 Pull requests targeting `main` and pushes to `main` run the integration job in [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml). A push to `main` deploys only after that job succeeds. The workflow:
 
 1. Installs Node 22 and dependencies, then runs `npm run check`, `npm test`, and `npm run build` as the integration gate.
-2. For pushes to `main` only, installs Tectonic, builds the resume PDF, and applies D1 migrations to the remote database on a best-effort basis. A migration failure is logged but does not block the site deploy.
+2. For pushes to `main` only, applies D1 migrations to the remote database on a best-effort basis. A migration failure is logged but does not block the site deploy.
 3. Runs `npm run deploy` to rebuild and deploy the Worker with Wrangler.
 
 Required repository secrets:
@@ -312,9 +302,6 @@ Check the note's frontmatter. A note without a valid `pubDate` is intentionally 
 - Local and remote D1 databases are separate. A local migration does not affect production, and a remote migration does not affect local development.
 - Check that the slug matches the API's allowed pattern.
 
-### Resume PDF is missing
-
-Run `npm run resume:pdf` before `npm run build` if you need the PDF in a local build. `public/resume.pdf` is git-ignored. CI builds it automatically. Tectonic must be installed and on `PATH`.
 
 ## Maintaining this document
 

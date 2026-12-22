@@ -31,16 +31,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Install Tectonic
-        run: |
-          curl --proto '=https' --tlsv1.2 -fsSL https://drop-sh.fullyjustified.net | sh
-          sudo mv tectonic /usr/local/bin/tectonic
-      - uses: actions/cache@v4
-        with:
-          path: ~/.cache/Tectonic
-          key: tectonic-${{ runner.os }}
-      - name: Build resume PDF
-        run: npm run resume:pdf
       - name: Apply D1 migrations (best-effort)
         # View-counter tables are auxiliary: a credentials/ownership problem
         # here must not block site deploys. If this keeps warning, check that

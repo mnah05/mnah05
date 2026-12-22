@@ -9,6 +9,6 @@ if ! command -v tectonic >/dev/null 2>&1; then
 	exit 1
 fi
 
-tectonic resume.tex --outdir public
+tectonic resume.tex
 
-echo "wrote public/resume.pdf"
+echo "wrote resume.pdf"

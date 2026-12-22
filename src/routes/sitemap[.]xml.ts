@@ -9,7 +9,6 @@ function buildSitemap(): string {
     `${site}/`,
     `${site}/about`,
     `${site}/colophon`,
-    `${site}/resume`,
     `${site}/notes`,
     `${site}/projects`,
   ];

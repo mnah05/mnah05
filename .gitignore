@@ -5,4 +5,4 @@ dist
 .wrangler
 *.local
 .DS_Store
-public/resume.pdf
+/resume.pdf
