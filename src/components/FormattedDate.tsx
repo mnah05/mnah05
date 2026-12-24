@@ -3,7 +3,8 @@ export default function FormattedDate({ date }: { date: string | Date }) {
   if (Number.isNaN(value.valueOf())) return null;
   return (
     <time dateTime={value.toISOString()}>
-      {value.toLocaleDateString("en-us", {
+      {value.toLocaleDateString("en-GB", {
+        timeZone: "UTC",
         year: "numeric",
         month: "short",
         day: "numeric",

@@ -17,7 +17,7 @@ export const Route = createFileRoute("/about")({
 
 function About() {
   return (
-    <NotesLayout title="About" pubDate={new Date("August 08 2021")}>
+    <NotesLayout title="About" pubDate={new Date("2021-08-08")}>
       <p>
         Hi, I&apos;m Md Nauman Athar Hasan. I build backend systems, developer
         tools, and small web experiments. I usually work with Go,

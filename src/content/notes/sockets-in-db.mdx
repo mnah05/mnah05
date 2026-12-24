@@ -1,6 +1,7 @@
 ---
 title: "Sockets in DB"
 description: "Why a dead client leaves a live query running — ghost queries, why they happen, and how to kill them."
+tags: [postgresql, go]
 pubDate: "2026-09-28"
 ---
 
@@ -12,7 +13,7 @@ Client -- socket 1 (client → server) --> Server -- socket 2 (server → databa
 
 > Each `→` above is its own connection (socket). Even if the client-to-server socket dies, the server-to-database socket stays open unless we explicitly close it.
 
-So the database keeps running the query for a client that no longer exists. This is called a <mark class="hl-red">ghost query</mark>. It can <mark class="hl-yellow">hold locks</mark>, use <mark class="hl-yellow">CPU and memory</mark>, block other transactions, and waste resources.
+So the database keeps running the query for a client that no longer exists. This is called a <mark className="hl-red">ghost query</mark>. It can <mark className="hl-yellow">hold locks</mark>, use <mark className="hl-yellow">CPU and memory</mark>, block other transactions, and waste resources.
 
 ```text
 1. Client -> Server:  request (socket 1 opens)
@@ -24,11 +25,11 @@ So the database keeps running the query for a client that no longer exists. This
 7. Database: ghost query — nobody is waiting for the answer
 ```
 
-## The Root Cause
+## Why the query keeps running
 
-**1. Disconnections don't propagate on their own.** Nothing in TCP tells the database <mark class="hl-yellow">"the user who started this is gone."</mark> The backend has to notice and pass the cancellation along.
+**1. Disconnections don't propagate on their own.** Nothing in TCP tells the database <mark className="hl-yellow">"the user who started this is gone."</mark> The backend has to notice and pass the cancellation along.
 
-**2. Databases are busy and don't look at the socket.** A database process executing a query is focused on the query. It only touches the socket when it needs to read from or write to it, for example when it sends results back. If the query takes 5 minutes, the process may not discover the connection died until minute 5, when it tries to send the result and fails. Meanwhile, <mark class="hl-red">the work and the locks were all wasted.</mark>
+**2. Databases are busy and don't look at the socket.** A database process executing a query is focused on the query. It only touches the socket when it needs to read from or write to it, for example when it sends results back. If the query takes 5 minutes, the process may not discover the connection died until minute 5, when it tries to send the result and fails. Meanwhile, <mark className="hl-red">the work and the locks were all wasted.</mark>
 
 ```text
 Database process (busy for 5 min):
@@ -43,9 +44,9 @@ Database process (busy for 5 min):
   [Executing query...]
 ```
 
-## The Solution
+## Where can we stop it?
 
-There is no single fix, so <mark class="hl-green">layer several</mark>:
+There is no single fix, so <mark className="hl-green">layer several</mark>:
 
 ```text
 Ghost query risk
@@ -58,7 +59,7 @@ Ghost query risk
 
 ### 1. Polling (database side)
 
-PostgreSQL 14+ has the setting `client_connection_check_interval`, which forces the process to check the socket periodically. If the client is gone, the query is aborted and locked resources are released. <mark class="hl-yellow">It only works on Linux.</mark>
+PostgreSQL 14+ has the setting `client_connection_check_interval`, which forces the process to check the socket periodically. If the client is gone, the query is aborted and locked resources are released. <mark className="hl-yellow">This checks the database’s connection to the backend. It can’t see a browser disconnect while that connection stays open.</mark>
 
 ```sql
 -- Check the socket every 5 seconds during query execution
@@ -68,7 +69,7 @@ SELECT pg_reload_conf();
 
 ### 2. Cancel at the backend
 
-When the client disconnects, the backend should <mark class="hl-green">cancel the in-flight database query</mark>. Most modern database libraries support this through a cancellation or timeout context that sends a cancel request to the database over a separate connection. Without it, the backend just abandons the query and the database keeps running it.
+When the client disconnects, the backend should <mark className="hl-green">cancel the in-flight database query</mark>. Most modern database libraries support this through a cancellation or timeout context that sends a cancel request to the database over a separate connection. Without it, the backend just abandons the query and the database keeps running it.
 
 ```text
 1. Client -> Server:   request
@@ -133,7 +134,7 @@ func ReportHandlerSQL(w http.ResponseWriter, r *http.Request) {
 
 ### 3. Timeouts as a safety net
 
-Assume some ghosts will slip through and <mark class="hl-green">cap their lifespan</mark>:
+Assume some ghosts will slip through and <mark className="hl-green">cap their lifespan</mark>:
 
 - `statement_timeout`: limits how long any single query can run.
 - `lock_timeout`: limits how long a query waits for a lock.
@@ -147,18 +148,22 @@ ALTER DATABASE app SET idle_in_transaction_session_timeout = '1min';
 
 ### 4. TCP keep-alive
 
-The OS sends periodic probes to detect dead peers. This only helps partially: <mark class="hl-yellow">detection can take a long time</mark> depending on settings, behavior differs across operating systems, and it doesn't make a busy database process stop working any sooner.
+The OS sends periodic probes to detect dead peers. This only helps partially: <mark className="hl-yellow">detection can take a long time</mark> depending on settings, behavior differs across operating systems, and it doesn't make a busy database process stop working any sooner.
 
 ## When does this matter?
 
-If queries finish in milliseconds (under ~500ms) then ghost queries are rarely a concern. The problem happens with <mark class="hl-red">long-running work</mark> like large ETL jobs, big reports, or queries stuck waiting on locks held by other transactions, where a single ghost can block other users and turn a small problem into a slowdown or even outages.
+If queries finish in milliseconds (under ~500ms) then ghost queries are rarely a concern. The problem happens with <mark className="hl-red">long-running work</mark> like large ETL jobs, big reports, or queries stuck waiting on locks held by other transactions, where a single ghost can block other users and turn a small problem into a slowdown or even outages.
 
-| Query shape | Ghost risk |
-|---|---|
-| `SELECT` in milliseconds | negligible |
-| Big reports / ETL (seconds–minutes) | high — cancel + timeouts |
-| Waiting on a lock | worst — one ghost blocks everyone |
+- A quick `SELECT` usually finishes before a disconnect matters.
+- Big reports and ETL jobs can run for minutes. Use cancellation and timeouts.
+- A query waiting for a lock can hold up other work in the queue.
 
----
+## What I’d do
 
-*Credit: inspired by [this video](https://www.youtube.com/watch?v=ZrqgI5jQKqA).*
+I’d pass cancellation through the backend and set a timeout in the database as a backstop. I’d pick the timeout after checking how long legitimate queries take. A report and a login request have very different budgets.
+
+## References
+
+- [The video that got me thinking about ghost queries](https://www.youtube.com/watch?v=ZrqgI5jQKqA)
+- [Canceling in-progress operations in Go](https://go.dev/doc/database/cancel-operations)
+- [PostgreSQL connection checks](https://www.postgresql.org/docs/current/runtime-config-connection.html#GUC-CLIENT-CONNECTION-CHECK-INTERVAL)

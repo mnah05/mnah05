@@ -4,6 +4,7 @@ export type NoteMeta = {
   slug: string;
   title: string;
   description: string;
+  tags: string[];
   pubDate: Date;
   updatedDate?: Date;
   heroImage?: string;
@@ -47,6 +48,7 @@ export function getAllNotes(): NoteMeta[] {
       slug,
       title: String(data.title ?? slug),
       description: String(data.description ?? ""),
+      tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
       pubDate,
       updatedDate: data.updatedDate
         ? new Date(String(data.updatedDate))

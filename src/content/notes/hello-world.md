@@ -1,6 +1,7 @@
 ---
 title: "Hello World"
 description: "The same first program in TypeScript, Go, C++, C, Lua, and Python."
+tags: [programming]
 pubDate: "2026-08-18"
 updatedDate: "2026-12-04"
 ---
@@ -65,4 +66,15 @@ print("Hello, World!")
 print("Hello, World!")
 ```
 
+## What this leaves out
+
+Printing one line tells me very little about how a language handles errors or how much work it takes to ship a real program. It does tell me whether I can run a program on my machine.
+
+## Same output, different setup
+
 The amount of ceremony changes a lot: C needs a header and a return value, C++ adds a stream, Go brings a package and an import, while Lua and Python need one line. The result is always the same.
+
+## References
+
+- [Go’s getting started tutorial](https://go.dev/doc/tutorial/getting-started)
+- [The Python tutorial](https://docs.python.org/3/tutorial/)

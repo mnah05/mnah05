@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as R404RouteImport } from './routes/404'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as ColophonRouteImport } from './routes/colophon'
+import { Route as RssDotxmlRouteImport } from './routes/rss[.]xml'
 import { Route as SitemapIndexDotxmlRouteImport } from './routes/sitemap-index[.]xml'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiViewsRouteImport } from './routes/api.views'
@@ -42,6 +43,11 @@ const AboutRoute = AboutRouteImport.update({
 const ColophonRoute = ColophonRouteImport.update({
   id: '/colophon',
   path: '/colophon',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RssDotxmlRoute = RssDotxmlRouteImport.update({
+  id: '/rss.xml',
+  path: '/rss.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapIndexDotxmlRoute = SitemapIndexDotxmlRouteImport.update({
@@ -100,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/404': typeof R404Route
   '/about': typeof AboutRoute
   '/colophon': typeof ColophonRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/views': typeof ApiViewsRouteWithChildren
@@ -116,6 +123,7 @@ export interface FileRoutesByTo {
   '/404': typeof R404Route
   '/about': typeof AboutRoute
   '/colophon': typeof ColophonRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/views': typeof ApiViewsRouteWithChildren
@@ -133,6 +141,7 @@ export interface FileRoutesById {
   '/404': typeof R404Route
   '/about': typeof AboutRoute
   '/colophon': typeof ColophonRoute
+  '/rss.xml': typeof RssDotxmlRoute
   '/sitemap-index.xml': typeof SitemapIndexDotxmlRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/views': typeof ApiViewsRouteWithChildren
@@ -151,6 +160,7 @@ export interface FileRouteTypes {
     | '/404'
     | '/about'
     | '/colophon'
+    | '/rss.xml'
     | '/sitemap-index.xml'
     | '/sitemap.xml'
     | '/api/views'
@@ -167,6 +177,7 @@ export interface FileRouteTypes {
     | '/404'
     | '/about'
     | '/colophon'
+    | '/rss.xml'
     | '/sitemap-index.xml'
     | '/sitemap.xml'
     | '/api/views'
@@ -183,6 +194,7 @@ export interface FileRouteTypes {
     | '/404'
     | '/about'
     | '/colophon'
+    | '/rss.xml'
     | '/sitemap-index.xml'
     | '/sitemap.xml'
     | '/api/views'
@@ -200,6 +212,7 @@ export interface RootRouteChildren {
   R404Route: typeof R404Route
   AboutRoute: typeof AboutRoute
   ColophonRoute: typeof ColophonRoute
+  RssDotxmlRoute: typeof RssDotxmlRoute
   SitemapIndexDotxmlRoute: typeof SitemapIndexDotxmlRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiViewsRoute: typeof ApiViewsRouteWithChildren
@@ -239,6 +252,13 @@ declare module '@tanstack/react-router' {
       path: '/colophon'
       fullPath: '/colophon'
       preLoaderRoute: typeof ColophonRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rss.xml': {
+      id: '/rss.xml'
+      path: '/rss.xml'
+      fullPath: '/rss.xml'
+      preLoaderRoute: typeof RssDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap-index.xml': {
@@ -331,6 +351,7 @@ const rootRouteChildren: RootRouteChildren = {
   R404Route: R404Route,
   AboutRoute: AboutRoute,
   ColophonRoute: ColophonRoute,
+  RssDotxmlRoute: RssDotxmlRoute,
   SitemapIndexDotxmlRoute: SitemapIndexDotxmlRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiViewsRoute: ApiViewsRouteWithChildren,

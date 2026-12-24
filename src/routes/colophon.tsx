@@ -20,7 +20,7 @@ export const Route = createFileRoute("/colophon")({
 
 function Colophon() {
   return (
-    <NotesLayout title="Colophon" pubDate={new Date("August 25 2026")}>
+    <NotesLayout title="Colophon" pubDate={new Date("2026-08-25")}>
       <p>
         This site is built with{" "}
         <a
@@ -30,28 +30,20 @@ function Colophon() {
         >
           TanStack Start
         </a>{" "}
-        and React. I write notes in Markdown, and they are turned into web
-        pages at build time.
+        and React. I write notes in Markdown, and they are turned into web pages
+        at build time.
       </p>
       <p>
-        The site is deployed as static files on{" "}
-        <a
-          href="https://workers.cloudflare.com"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Cloudflare Workers
-        </a>
-        . Unknown routes are sent to the app so navigation works without a
-        full page reload.
+        I serve the site on Cloudflare Workers and keep page view counts in D1.
       </p>
       <p>
-        The design is minimal and text-first: a centered column, simple links,
-        and a white background. The site uses a light theme only.
+        I use IBM Plex Sans for the writing and JetBrains Mono for dates, tags
+        and code. The theme switch in the header remembers your choice on this
+        device.
       </p>
       <p>
-        Body text is set in the system sans stack; view counts are served by a
-        small Cloudflare Worker backed by D1.
+        Press ⌘K or Ctrl+K to search, or follow the{" "}
+        <a href="/rss.xml">RSS feed</a>.
       </p>
       <details>
         <summary>One small secret</summary>

@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import "../styles/not-found.css";
 
 export const Route = createFileRoute("/404")({
   head: () => ({
@@ -26,7 +25,7 @@ function NotFoundPage() {
           Home
         </a>
         <a className="button button-secondary" href="/notes">
-          Notes
+          Writing
         </a>
         <a className="button button-secondary" href="/about">
           About
