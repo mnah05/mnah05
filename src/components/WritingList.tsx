@@ -39,7 +39,7 @@ export default function WritingList({
                           timeZone: "UTC",
                         })}
                       </time>{" "}
-                      · <span data-view-count={note.slug}>—</span> views
+                      · <span data-view-count={note.slug} data-view-label>— views</span>
                     </small>
                   ) : (
                     <span aria-hidden="true">→</span>

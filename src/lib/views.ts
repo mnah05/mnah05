@@ -3,8 +3,9 @@ export function formatViews(n: number): string {
   return `${n}`;
 }
 
-export function viewsLabel(n: number): string {
-  return n === 1 ? "1 view" : `${formatViews(n)} views`;
+export function viewsLabel(n: number, style: "compact" | "full" = "compact"): string {
+  const count = style === "full" ? n.toLocaleString("en-US") : formatViews(n);
+  return `${count} ${n === 1 ? "view" : "views"}`;
 }
 
 export async function fetchViews(

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { viewsLabel } from "../lib/views";
 
 export default function ViewCounter({ slug }: { slug: string }) {
   const [views, setViews] = useState<number | null>(null);
@@ -44,8 +45,7 @@ export default function ViewCounter({ slug }: { slug: string }) {
 
   return (
     <span className="view-counter" aria-live="polite">
-      <span>{views === null ? "—" : views.toLocaleString("en-US")}</span>
-      &nbsp;views
+      {views === null ? "— views" : viewsLabel(views, "full")}
     </span>
   );
 }

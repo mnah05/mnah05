@@ -3,14 +3,16 @@ import type { Project } from "../data/projects";
 
 export async function paintViewCounts(slugs: string[]) {
   if (slugs.length === 0) return;
-  const { fetchViews } = await import("../lib/views");
+  const { fetchViews, viewsLabel } = await import("../lib/views");
   try {
     const views = await fetchViews(slugs);
     for (const [slug, count] of Object.entries(views)) {
       document
         .querySelectorAll(`[data-view-count="${CSS.escape(slug)}"]`)
         .forEach((el) => {
-          el.textContent = count.toLocaleString("en-US");
+          el.textContent = el.hasAttribute("data-view-label")
+            ? viewsLabel(count, "full")
+            : count.toLocaleString("en-US");
         });
     }
   } catch {

@@ -19,3 +19,10 @@ test("viewsLabel singularizes one view", () => {
   assert.equal(viewsLabel(2), "2 views");
   assert.equal(viewsLabel(2500), "2.5k views");
 });
+
+test("full view labels preserve exact counts and singularize only one", () => {
+  assert.equal(viewsLabel(0, "full"), "0 views");
+  assert.equal(viewsLabel(1, "full"), "1 view");
+  assert.equal(viewsLabel(2, "full"), "2 views");
+  assert.equal(viewsLabel(2500, "full"), "2,500 views");
+});

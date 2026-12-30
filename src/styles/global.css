@@ -140,3 +140,7 @@ hr {
   border-color: var(--border);
   margin-block: 28px;
 }
+
+.view-counter {
+  white-space: nowrap;
+}
